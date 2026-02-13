@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảo Vinh - Lì xì Tết 2026</title>
+    <style>
+        :root {
+            --primary-red: #8b0000;
+            --gold: #ffd700;
+            --dark-gold: #b8860b;
+            --luxury-gold: linear-gradient(135deg, #ffd700, #d4af37, #f9e27e, #b8860b);
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-red);
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            text-transform: uppercase;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #ffcccc;
+            font-style: italic;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+            margin-bottom: 50px;
+        }
+
+        /* --- Wheel Section --- */
+        .wheel-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: center;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: 3px solid var(--gold);
+            border-radius: 30px;
+            outline: none;
+            width: 100%;
+            max-width: 320px;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Wheel Wrapper */
+        .wheel-wrapper {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Decorative Outer Dotted Circle - Corrected Centering */
+        .wheel-outer-dots {
+            position: absolute;
+            width: 510px;
+            height: 510px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            border: 6px dotted var(--gold);
+            animation: rotateDots 60s linear infinite;
+        }
+
+        @keyframes rotateDots {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 440px;
+            height: 440px;
+            border: 12px solid var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            background: #600;
+            z-index: 2;
+        }
+
+        .wheel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transform-origin: center;
+            /* Explicitly set transition to none for RAF animation */
+            transition: none;
+        }
+
+        /* Slices */
+        .slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* 18 degrees per slice. Offset by -9 degrees to center the first slice at 0. */
+            clip-path: polygon(50% 50%, 41.5% 0%, 58.5% 0%); 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 35px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            transform-origin: 50% 50%;
+        }
+
+        .slice.even { background-color: #a00000; color: #fff; }
+        .slice.odd { background-color: #c00000; color: #ffd700; }
+
+        .slice-text {
+            writing-mode: vertical-rl;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(180deg);
+        }
+
+        /* Center Spin Button */
+        .spin-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 86px;
+            height: 86px;
+            background: var(--luxury-gold);
+            border: 5px solid var(--primary-red);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+            transition: transform 0.2s;
+            user-select: none;
+        }
+
+        .spin-button:active {
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+
+        .spin-button.disabled {
+            background: #777;
+            cursor: not-allowed;
+            color: #333;
+            border-color: #555;
+            box-shadow: none;
+        }
+
+        /* Pointer */
+        .pointer-container {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pointer-arrow {
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-top: 45px solid var(--gold);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+        }
+
+        /* --- Right Side: History --- */
+        .history-section {
+            flex: 1;
+            min-width: 350px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 3px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-title {
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .history-list {
+            list-style: none;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .history-list::-webkit-scrollbar { width: 6px; }
+        .history-list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--gold);
+        }
+
+        .history-info .name { font-weight: bold; color: var(--gold); font-size: 1.1rem; display: block; }
+        .history-info .time { font-size: 0.75rem; color: #bbb; }
+        .history-prize { font-weight: 900; font-size: 1.2rem; color: #fff; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal {
+            background: #fff;
+            color: var(--primary-red);
+            width: 90%;
+            max-width: 520px;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 8px solid var(--gold);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+
+        .modal h2 { font-size: 2.2rem; margin-bottom: 15px; font-weight: 900; }
+        .modal p { font-size: 1.2rem; margin-bottom: 20px; color: #444; }
+        .modal .prize-val { display: block; font-size: 2.2rem; font-weight: 900; color: #d00; margin: 20px 0; }
+        .modal button {
+            background: var(--primary-red); color: var(--gold);
+            border: none; padding: 14px 45px; font-size: 1.2rem; font-weight: 800;
+            border-radius: 40px; cursor: pointer; text-transform: uppercase;
+        }
+
+        #fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <header>
+        <h1>Bảo Vinh - Lì xì Tết</h1>
+        <div class="subtitle">Mừng Xuân Bính Ngọ 2026 - An Khang Thịnh Vượng</div>
+    </header>
+
+    <div class="container">
+        <div class="wheel-section">
+            <div class="input-group">
+                <label for="userName">NHẬP TÊN CỦA BẠN ĐỂ QUAY:</label>
+                <input type="text" id="userName" placeholder="Nhập họ và tên..." autocomplete="off">
+            </div>
+
+            <div class="wheel-wrapper">
+                <div class="wheel-outer-dots"></div>
+                <div class="pointer-container">
+                    <div class="pointer-arrow"></div>
+                </div>
+                <div class="wheel-container">
+                    <div id="wheel" class="wheel"></div>
+                    <div id="spinBtn" class="spin-button">QUAY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2 class="history-title">Danh Sách Lì Xì</h2>
+            <ul id="historyList" class="history-list"></ul>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <h2 id="modalTitle">Chúc mừng!</h2>
+            <p id="modalMsg">Bạn nhận được phần quà:</p>
+            <span id="modalPrize" class="prize-val">50.000 VNĐ</span>
+            <button id="modalClose">ĐÓNG</button>
+        </div>
+    </div>
+
+    <script>
+        const REWARDS = [
+            { labelShort: "500k", labelFull: "500.000 VNĐ", type: "money", value: 500000 },
+            { labelShort: "200k", labelFull: "200.000 VNĐ", type: "money", value: 200000 },
+            { labelShort: "200k", labelFull: "200.000 VNĐ", type: "money", value: 200000 },
+            { labelShort: "100k", labelFull: "100.000 VNĐ", type: "money", value: 100000 },
+            { labelShort: "100k", labelFull: "100.000 VNĐ", type: "money", value: 100000 },
+            { labelShort: "100k", labelFull: "100.000 VNĐ", type: "money", value: 100000 },
+            { labelShort: "50k", labelFull: "50.000 VNĐ", type: "money", value: 50000 },
+            { labelShort: "50k", labelFull: "50.000 VNĐ", type: "money", value: 50000 },
+            { labelShort: "50k", labelFull: "50.000 VNĐ", type: "money", value: 50000 },
+            { labelShort: "50k", labelFull: "50.000 VNĐ", type: "money", value: 50000 },
+            { labelShort: "Thêm lượt", labelFull: "THÊM LƯỢT QUAY", type: "extra", value: 0 },
+            { labelShort: "Thêm lượt", labelFull: "THÊM LƯỢT QUAY", type: "extra", value: 0 },
+            { labelShort: "Thêm lượt", labelFull: "THÊM LƯỢT QUAY", type: "extra", value: 0 },
+            { labelShort: "Nhân đôi", labelFull: "NHÂN ĐÔI LÌ XÌ", type: "double", value: 0 },
+            { labelShort: "Nhân đôi", labelFull: "NHÂN ĐÔI LÌ XÌ", type: "double", value: 0 },
+            { labelShort: "Nhân đôi", labelFull: "NHÂN ĐÔI LÌ XÌ", type: "double", value: 0 },
+            { labelShort: "Nhân đôi", labelFull: "NHÂN ĐÔI LÌ XÌ", type: "double", value: 0 },
+            { labelShort: "May mắn", labelFull: "CHÚC MAY MẮN", type: "lose", value: 0 },
+            { labelShort: "May mắn", labelFull: "CHÚC MAY MẮN", type: "lose", value: 0 },
+            { labelShort: "May mắn", labelFull: "CHÚC MAY MẮN", type: "lose", value: 0 }
+        ];
+
+        const wheelEl = document.getElementById('wheel');
+        const spinBtn = document.getElementById('spinBtn');
+        const nameInput = document.getElementById('userName');
+        const historyList = document.getElementById('historyList');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMsg = document.getElementById('modalMsg');
+        const modalPrize = document.getElementById('modalPrize');
+        const modalClose = document.getElementById('modalClose');
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+
+        let isSpinning = false;
+        let currentRotation = 0;
+        let canSpinAgain = false; 
+        let doubleSpinsRemaining = 0;
+
+        function initWheel() {
+            const numSlices = REWARDS.length;
+            const degPerSlice = 360 / numSlices;
+            wheelEl.innerHTML = '';
+            REWARDS.forEach((reward, i) => {
+                const slice = document.createElement('div');
+                slice.className = `slice ${i % 2 === 0 ? 'even' : 'odd'}`;
+                slice.style.transform = `rotate(${i * degPerSlice}deg)`;
+                const textSpan = document.createElement('span');
+                textSpan.className = 'slice-text';
+                textSpan.innerText = reward.labelShort;
+                slice.appendChild(textSpan);
+                wheelEl.appendChild(slice);
+            });
+        }
+
+        function spin() {
+            if (isSpinning) return;
+
+            const name = nameInput.value.trim();
+            if (!name) {
+                showModal("Thông báo", "Vui lòng nhập họ tên của bạn trước!", "", "Đã hiểu");
+                return;
+            }
+
+            const history = getHistory();
+            const alreadySpun = history.find(item => item.name.toLowerCase() === name.toLowerCase());
+            if (alreadySpun && !canSpinAgain && doubleSpinsRemaining === 0) {
+                showModal("Lưu ý", `Bạn (${name}) đã tham gia rồi!`, "Mỗi thành viên chỉ được nhận lì xì 1 lần.", "Đóng");
+                return;
+            }
+
+            isSpinning = true;
+            spinBtn.classList.add('disabled');
+
+            // Animation Params
+            const spinCount = 8 + Math.floor(Math.random() * 5); 
+            const randomOffset = Math.random() * 360;
+            const targetRotation = currentRotation + (spinCount * 360) + randomOffset;
+            const duration = 5000;
+            const startTime = performance.now();
+            const startRotation = currentRotation;
+
+            function easeOutQuint(t) { return 1 - Math.pow(1 - t, 5); }
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = easeOutQuint(progress);
+
+                currentRotation = startRotation + (targetRotation - startRotation) * easedProgress;
+                wheelEl.style.transform = `rotate(${currentRotation}deg)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    handleSpinEnd(name);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function handleSpinEnd(name) {
+            isSpinning = false;
+            const numSlices = REWARDS.length;
+            const sliceDeg = 360 / numSlices;
+            const normalizedDeg = currentRotation % 360;
+            
+            // Sync pointer at top:
+            const pointerPos = (360 - normalizedDeg) % 360;
+            const resultIndex = Math.round(pointerPos / sliceDeg) % numSlices;
+            const result = REWARDS[resultIndex];
+
+            canSpinAgain = false;
+
+            if (doubleSpinsRemaining > 0) {
+                handleDoubleModeResult(name, result);
+                doubleSpinsRemaining = 0;
+            } else if (result.type === "double") {
+                doubleSpinsRemaining = 1;
+                showModal("NHÂN ĐÔI LÌ XÌ!", "Bạn trúng ô Nhân Đôi!", "Hệ thống tự động quay tiếp để lấy giá trị X2!", "Tiếp tục", () => {
+                    setTimeout(spin, 500);
+                });
+            } else if (result.type === "extra") {
+                canSpinAgain = true;
+                showModal("THÊM LƯỢT!", "Chúc mừng! Bạn được thêm 1 lượt quay.", "Nhấn QUAY để thử vận may tiếp.", "Quay tiếp", () => {
+                    spinBtn.classList.remove('disabled');
+                });
+            } else {
+                processFinalResult(name, result);
+            }
+        }
+
+        function handleDoubleModeResult(name, secondSpinResult) {
+            let finalPrizeLabel = secondSpinResult.labelFull;
+            let finalValue = secondSpinResult.value;
+            let finalType = secondSpinResult.type;
+            
+            if (secondSpinResult.type === 'money' && finalValue < 500000) {
+                finalValue = Math.min(finalValue * 2, 400000);
+                finalPrizeLabel = finalValue.toLocaleString('vi-VN') + " VNĐ (X2)";
+            }
+            processFinalResult(name, { labelFull: finalPrizeLabel, value: finalValue, type: finalType });
+        }
+
+        function processFinalResult(name, result) {
+            saveToHistory(name, result.labelFull, result.value);
+            updateHistoryList();
+            
+            if (result.type === 'lose') {
+                showModal(`Opps! ${name}`, "Rất tiếc...", "CHÚC BẠN MAY MẮN NĂM 2027 NHA", "Đóng");
+            } else {
+                showModal(`Chúc mừng ${name}!`, "Bạn nhận được:", result.labelFull, "Tuyệt vời");
+                if (result.value >= 200000) startFireworks();
+            }
+            
+            spinBtn.classList.remove('disabled');
+        }
+
+        function getHistory() {
+            const data = localStorage.getItem('li_xi_history_2026');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveToHistory(name, prize, value) {
+            const history = getHistory();
+            const now = new Date();
+            const entry = { name, prize, value, time: now.toLocaleTimeString('vi-VN') + " " + now.toLocaleDateString('vi-VN') };
+            history.unshift(entry);
+            localStorage.setItem('li_xi_history_2026', JSON.stringify(history.slice(0, 30)));
+        }
+
+        function updateHistoryList() {
+            const history = getHistory();
+            historyList.innerHTML = history.map(item => `
+                <li class="history-item">
+                    <div class="history-info"><span class="name">${item.name}</span><span class="time">${item.time}</span></div>
+                    <div class="history-prize" style="color: ${item.value >= 200000 ? '#ffd700' : '#fff'}">${item.prize}</div>
+                </li>
+            `).join('');
+        }
+
+        function showModal(title, msg, prize, btnText, callback = null) {
+            modalTitle.innerText = title; modalMsg.innerText = msg;
+            modalPrize.innerText = prize; modalClose.innerText = btnText;
+            modalOverlay.style.display = 'flex'; modalCallback = callback;
+        }
+
+        let modalCallback = null;
+        modalClose.addEventListener('click', () => {
+            modalOverlay.style.display = 'none';
+            if (modalCallback) { modalCallback(); modalCallback = null; }
+        });
+
+        // Simple Fireworks
+        let particles = [];
+        function startFireworks() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 100; i++) particles.push({
+                x: canvas.width/2, y: canvas.height/2,
+                vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10-2,
+                opacity: 1, color: `hsl(${Math.random()*360}, 100%, 50%)`
+            });
+            function anim() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.opacity -= 0.01;
+                    ctx.globalAlpha = p.opacity; ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
+                    if(p.opacity <= 0) particles.splice(i,1);
+                });
+                if(particles.length) requestAnimationFrame(anim);
+            }
+            anim();
+        }
+
+        initWheel();
+        updateHistoryList();
+        spinBtn.addEventListener('click', spin);
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
