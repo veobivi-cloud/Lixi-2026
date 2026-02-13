@@ -12,6 +12,8 @@
             --dark-gold: #b8860b;
             --luxury-gold: linear-gradient(135deg, #ffd700, #d4af37, #f9e27e, #b8860b);
             --white: #ffffff;
+            --wheel-size: 440px;
+            --dot-size: 510px;
         }
 
         * {
@@ -19,6 +21,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -30,41 +33,51 @@
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
+            padding-bottom: 30px;
         }
 
         /* --- Header --- */
         header {
             text-align: center;
-            padding: 30px 20px;
+            padding: 20px 10px;
             width: 100%;
         }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.8rem, 8vw, 3.5rem);
             color: var(--gold);
             text-transform: uppercase;
-            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
             margin-bottom: 5px;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             font-weight: 900;
         }
 
         .subtitle {
-            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            font-size: clamp(0.8rem, 4vw, 1.1rem);
             color: #ffcccc;
             font-style: italic;
+            opacity: 0.9;
         }
 
         /* --- Main Layout --- */
         .container {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
             gap: 40px;
             max-width: 1200px;
             width: 100%;
-            padding: 20px;
-            margin-bottom: 50px;
+            padding: 15px;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                flex-direction: row;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 60px;
+            }
         }
 
         /* --- Wheel Section --- */
@@ -72,12 +85,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            flex: 1;
-            min-width: 320px;
+            width: 100%;
+            max-width: 550px;
         }
 
         .input-group {
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             text-align: center;
             width: 100%;
             z-index: 10;
@@ -85,49 +98,59 @@
 
         .input-group label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: bold;
             color: var(--gold);
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
         }
 
         .input-group input {
-            padding: 12px 25px;
-            font-size: 1.1rem;
+            padding: 14px 20px;
+            font-size: 1rem;
             border: 3px solid var(--gold);
             border-radius: 30px;
             outline: none;
             width: 100%;
             max-width: 320px;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.5);
             color: white;
             text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
         /* Wheel Wrapper */
         .wheel-wrapper {
             position: relative;
-            width: 450px;
-            height: 450px;
+            width: var(--wheel-size);
+            height: var(--wheel-size);
             display: flex;
             justify-content: center;
             align-items: center;
+            margin-top: 10px;
         }
 
-        /* Decorative Outer Dotted Circle - Corrected Centering */
+        /* Responsive Wheel Sizing */
+        @media (max-width: 500px) {
+            :root {
+                --wheel-size: 300px;
+                --dot-size: 350px;
+            }
+        }
+
+        /* Decorative Outer Dotted Circle */
         .wheel-outer-dots {
             position: absolute;
-            width: 510px;
-            height: 510px;
+            width: var(--dot-size);
+            height: var(--dot-size);
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             border-radius: 50%;
             pointer-events: none;
             z-index: 1;
-            border: 6px dotted var(--gold);
+            border: clamp(3px, 1vw, 6px) dotted var(--gold);
             animation: rotateDots 60s linear infinite;
         }
 
@@ -138,11 +161,11 @@
 
         .wheel-container {
             position: relative;
-            width: 440px;
-            height: 440px;
-            border: 12px solid var(--gold);
+            width: 100%;
+            height: 100%;
+            border: clamp(6px, 2vw, 12px) solid var(--gold);
             border-radius: 50%;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(0, 0, 0, 0.5);
             overflow: hidden;
             background: #600;
             z-index: 2;
@@ -154,7 +177,6 @@
             height: 100%;
             border-radius: 50%;
             transform-origin: center;
-            /* Explicitly set transition to none for RAF animation */
             transition: none;
         }
 
@@ -163,14 +185,13 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            /* 18 degrees per slice. Offset by -9 degrees to center the first slice at 0. */
             clip-path: polygon(50% 50%, 41.5% 0%, 58.5% 0%); 
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding-top: 35px;
+            padding-top: clamp(20px, 6vw, 35px);
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: clamp(0.6rem, 2.5vw, 0.95rem);
             transform-origin: 50% 50%;
         }
 
@@ -182,7 +203,7 @@
             text-align: center;
             text-transform: uppercase;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-            height: 140px;
+            height: clamp(80px, 25vw, 140px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -195,10 +216,10 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 86px;
-            height: 86px;
+            width: clamp(60px, 15vw, 86px);
+            height: clamp(60px, 15vw, 86px);
             background: var(--luxury-gold);
-            border: 5px solid var(--primary-red);
+            border: 4px solid var(--primary-red);
             border-radius: 50%;
             cursor: pointer;
             z-index: 10;
@@ -206,9 +227,9 @@
             justify-content: center;
             align-items: center;
             font-weight: 900;
-            font-size: 1.1rem;
+            font-size: clamp(0.7rem, 2.5vw, 1.1rem);
             color: var(--primary-red);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
             transition: transform 0.2s;
             user-select: none;
         }
@@ -228,7 +249,7 @@
         /* Pointer */
         .pointer-container {
             position: absolute;
-            top: -35px;
+            top: clamp(-25px, -6vw, -35px);
             left: 50%;
             transform: translateX(-50%);
             z-index: 40;
@@ -240,30 +261,31 @@
         .pointer-arrow {
             width: 0;
             height: 0;
-            border-left: 22px solid transparent;
-            border-right: 22px solid transparent;
-            border-top: 45px solid var(--gold);
+            border-left: clamp(14px, 4vw, 22px) solid transparent;
+            border-right: clamp(14px, 4vw, 22px) solid transparent;
+            border-top: clamp(30px, 8vw, 45px) solid var(--gold);
             filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
         }
 
         /* --- Right Side: History --- */
         .history-section {
-            flex: 1;
-            min-width: 350px;
+            width: 100%;
+            max-width: 500px;
             background: rgba(0, 0, 0, 0.4);
             border: 3px solid var(--gold);
-            border-radius: 15px;
-            padding: 20px;
-            max-height: 600px;
+            border-radius: 20px;
+            padding: 20px 15px;
+            max-height: 500px;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         .history-title {
-            font-size: 1.8rem;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
             color: var(--gold);
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-transform: uppercase;
             border-bottom: 2px solid var(--gold);
             padding-bottom: 10px;
@@ -274,57 +296,60 @@
             list-style: none;
             overflow-y: auto;
             flex: 1;
+            padding-right: 5px;
         }
 
-        .history-list::-webkit-scrollbar { width: 6px; }
+        .history-list::-webkit-scrollbar { width: 4px; }
         .history-list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
 
         .history-item {
             background: rgba(255, 255, 255, 0.08);
-            margin-bottom: 12px;
-            padding: 15px;
-            border-radius: 10px;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-left: 5px solid var(--gold);
         }
 
-        .history-info .name { font-weight: bold; color: var(--gold); font-size: 1.1rem; display: block; }
-        .history-info .time { font-size: 0.75rem; color: #bbb; }
-        .history-prize { font-weight: 900; font-size: 1.2rem; color: #fff; }
+        .history-info .name { font-weight: bold; color: var(--gold); font-size: 1rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+        .history-info .time { font-size: 0.7rem; color: #bbb; }
+        .history-prize { font-weight: 900; font-size: 0.95rem; color: #fff; text-align: right; }
 
         /* --- Modal --- */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.92);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 100;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(8px);
+            padding: 20px;
         }
 
         .modal {
             background: #fff;
             color: var(--primary-red);
-            width: 90%;
-            max-width: 520px;
+            width: 100%;
+            max-width: 450px;
             border-radius: 25px;
-            padding: 40px 30px;
+            padding: 30px 20px;
             text-align: center;
-            border: 8px solid var(--gold);
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+            border: clamp(5px, 1.5vw, 8px) solid var(--gold);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
         }
 
-        .modal h2 { font-size: 2.2rem; margin-bottom: 15px; font-weight: 900; }
-        .modal p { font-size: 1.2rem; margin-bottom: 20px; color: #444; }
-        .modal .prize-val { display: block; font-size: 2.2rem; font-weight: 900; color: #d00; margin: 20px 0; }
+        .modal h2 { font-size: clamp(1.5rem, 6vw, 2.2rem); margin-bottom: 15px; font-weight: 900; }
+        .modal p { font-size: 1rem; margin-bottom: 15px; color: #444; line-height: 1.4; }
+        .modal .prize-val { display: block; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 900; color: #d00; margin: 15px 0; word-break: break-word; }
         .modal button {
             background: var(--primary-red); color: var(--gold);
-            border: none; padding: 14px 45px; font-size: 1.2rem; font-weight: 800;
+            border: none; padding: 12px 35px; font-size: 1.1rem; font-weight: 800;
             border-radius: 40px; cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         #fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 95; }
@@ -341,10 +366,11 @@
     </header>
 
     <div class="container">
+        <!-- Wheel Section -->
         <div class="wheel-section">
             <div class="input-group">
                 <label for="userName">NHẬP TÊN CỦA BẠN ĐỂ QUAY:</label>
-                <input type="text" id="userName" placeholder="Nhập họ và tên..." autocomplete="off">
+                <input type="text" id="userName" placeholder="Nhập tên..." autocomplete="off">
             </div>
 
             <div class="wheel-wrapper">
@@ -359,12 +385,14 @@
             </div>
         </div>
 
+        <!-- History Section -->
         <div class="history-section">
             <h2 class="history-title">Danh Sách Lì Xì</h2>
             <ul id="historyList" class="history-list"></ul>
         </div>
     </div>
 
+    <!-- Modal -->
     <div id="modalOverlay" class="modal-overlay">
         <div class="modal">
             <h2 id="modalTitle">Chúc mừng!</h2>
@@ -436,7 +464,7 @@
 
             const name = nameInput.value.trim();
             if (!name) {
-                showModal("Thông báo", "Vui lòng nhập họ tên của bạn trước!", "", "Đã hiểu");
+                showModal("Thông báo", "Vui lòng nhập tên của bạn trước!", "", "Đã hiểu");
                 return;
             }
 
@@ -450,7 +478,6 @@
             isSpinning = true;
             spinBtn.classList.add('disabled');
 
-            // Animation Params
             const spinCount = 8 + Math.floor(Math.random() * 5); 
             const randomOffset = Math.random() * 360;
             const targetRotation = currentRotation + (spinCount * 360) + randomOffset;
@@ -484,7 +511,6 @@
             const sliceDeg = 360 / numSlices;
             const normalizedDeg = currentRotation % 360;
             
-            // Sync pointer at top:
             const pointerPos = (360 - normalizedDeg) % 360;
             const resultIndex = Math.round(pointerPos / sliceDeg) % numSlices;
             const result = REWARDS[resultIndex];
@@ -552,7 +578,7 @@
             const history = getHistory();
             historyList.innerHTML = history.map(item => `
                 <li class="history-item">
-                    <div class="history-info"><span class="name">${item.name}</span><span class="time">${item.time}</span></div>
+                    <div class="history-info"><span class="name" title="${item.name}">${item.name}</span><span class="time">${item.time}</span></div>
                     <div class="history-prize" style="color: ${item.value >= 200000 ? '#ffd700' : '#fff'}">${item.prize}</div>
                 </li>
             `).join('');
@@ -570,20 +596,21 @@
             if (modalCallback) { modalCallback(); modalCallback = null; }
         });
 
-        // Simple Fireworks
+        // Fireworks Animation
         let particles = [];
         function startFireworks() {
             canvas.width = window.innerWidth; canvas.height = window.innerHeight;
             particles = [];
-            for (let i = 0; i < 100; i++) particles.push({
+            const count = window.innerWidth < 600 ? 60 : 120;
+            for (let i = 0; i < count; i++) particles.push({
                 x: canvas.width/2, y: canvas.height/2,
-                vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10-2,
+                vx: (Math.random()-0.5)*12, vy: (Math.random()-0.5)*12-3,
                 opacity: 1, color: `hsl(${Math.random()*360}, 100%, 50%)`
             });
             function anim() {
                 ctx.clearRect(0,0,canvas.width,canvas.height);
                 particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.opacity -= 0.01;
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.opacity -= 0.012;
                     ctx.globalAlpha = p.opacity; ctx.fillStyle = p.color;
                     ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
                     if(p.opacity <= 0) particles.splice(i,1);
@@ -596,6 +623,13 @@
         initWheel();
         updateHistoryList();
         spinBtn.addEventListener('click', spin);
+
+        window.addEventListener('resize', () => {
+            if (canvas.width > 0) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
     </script>
 <script type="module" src="/index.tsx"></script>
 </body>
